@@ -259,16 +259,29 @@ export default function QuotationForm({ initialData, quotationId, projectId }: {
 
     try {
       const html2pdf = (await import('html2pdf.js')).default;
-      const opt: any = {
-        margin:       0.39, // 1cm margin
-        filename:     `Quotation_${formData.customerName || 'Client'}.pdf`,
-        image:        { type: 'jpeg' as const, quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true },
-        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
-      };
       
       const element = document.createElement('div');
       element.innerHTML = html;
+      element.style.width = '800px';
+      element.style.position = 'absolute';
+      element.style.visibility = 'hidden';
+      document.body.appendChild(element);
+      
+      // Calculate height dynamically to make a single long page
+      const height = element.offsetHeight + 60; // add a little padding
+      
+      // Clean up styles and remove from DOM before passing to html2pdf
+      element.style.position = 'static';
+      element.style.visibility = 'visible';
+      document.body.removeChild(element);
+      
+      const opt: any = {
+        margin:       0, // We remove margin as we rely on the internal HTML padding/margins
+        filename:     `Quotation_${formData.customerName || 'Client'}.pdf`,
+        image:        { type: 'jpeg' as const, quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, windowWidth: 800 },
+        jsPDF:        { unit: 'px', format: [800, height], orientation: 'portrait' }
+      };
       
       await html2pdf().set(opt).from(element).save();
     } catch (error) {
