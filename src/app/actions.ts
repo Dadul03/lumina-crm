@@ -277,9 +277,11 @@ export async function sendLoginOTP(username: string, email: string) {
   
   // Send email
   try {
-    const adminEmail = process.env.ADMIN_EMAIL || email;
+    const adminEmail = process.env.RESEND_TO_EMAIL || process.env.ADMIN_EMAIL || email;
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
+    
     await resend.emails.send({
-      from: 'onboarding@resend.dev',
+      from: fromEmail,
       to: adminEmail,
       subject: 'Arjun Photography - Admin Login OTP',
       html: generateOTPEmailHtml(username, otp)
