@@ -170,7 +170,7 @@ export default function QuotationForm({ initialData, quotationId, projectId }: {
       <div>
       <h1>ARJUN PHOTOGRAPHY</h1>
       <p>Ph: +91 7788992712</p>
-      <p>Mail: bsamal2712@gmail.com</p>
+      <p>Mail: arjunphotographyyy@gmail.com</p>
       <p>Dharam Vihar, Jagamara, Bhubaneswar, Odisha - 751030</p>
       </div>
       <div style="text-align:right">
@@ -229,7 +229,7 @@ export default function QuotationForm({ initialData, quotationId, projectId }: {
 
       <div class="footer">
       <div><b>Thank you for choosing Arjun Photography!</b><br>We look forward to capturing your beautiful memories.</div>
-      <div style="text-align:right">📞 +91 7788992712<br>✉ bsamal2712@gmail.com</div>
+      <div style="text-align:right">📞 +91 7788992712<br>✉️ arjunphotographyyy@gmail.com</div>
       </div>
       </div>
       </body>
