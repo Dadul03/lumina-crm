@@ -219,10 +219,26 @@ export default function BlueprintPage() {
                     <span className="text-[13px] font-medium text-primary uppercase bg-primary/10 px-2 py-1 rounded-md">{crew.role}</span>
                   </td>
                   <td className="px-6 py-4 text-on-surface-variant text-[14px]">{crew.location}</td>
-                  <td className="px-6 py-4 text-on-surface-variant text-[14px]">{crew.phone}</td>
+                  <td className="px-6 py-4 text-on-surface-variant text-[14px]">
+                    <a 
+                      href={`tel:${crew.phone}`} 
+                      className="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors group/phone font-medium"
+                      title={`Call ${crew.name}`}
+                    >
+                      <Phone className="w-3.5 h-3.5 text-primary/70 group-hover/phone:scale-110 transition-transform" />
+                      <span>{crew.phone}</span>
+                    </a>
+                  </td>
                   <td className="px-6 py-4 text-primary font-semibold text-[14px]">₹{crew.charges.toLocaleString()} / day</td>
                   <td className="px-6 py-4 text-right">
-                    <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex justify-end gap-2 md:opacity-0 md:group-hover:opacity-100 opacity-100 transition-opacity">
+                      <a 
+                        href={`tel:${crew.phone}`} 
+                        className="p-1.5 text-green-600 hover:bg-green-50 dark:hover:bg-green-950/30 rounded-full transition-colors inline-flex items-center justify-center"
+                        title={`Call ${crew.name}`}
+                      >
+                        <Phone className="w-4 h-4" />
+                      </a>
                       <button onClick={() => openEditModal(crew)} className="p-1.5 text-primary hover:bg-primary/10 rounded-full transition-colors">
                         <Edit className="w-4 h-4" />
                       </button>
@@ -244,7 +260,7 @@ export default function BlueprintPage() {
               <div className="h-32 bg-gradient-to-br from-primary/80 to-primary/40 relative">
                 <div className="absolute inset-0 bg-black/10 mix-blend-overlay"></div>
                 {/* Actions Dropdown */}
-                <div className="absolute top-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute top-3 right-3 flex gap-2 md:opacity-0 md:group-hover:opacity-100 opacity-100 transition-opacity">
                   <button onClick={() => openEditModal(crew)} className="p-1.5 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full text-white transition-colors">
                     <Edit className="w-4 h-4" />
                   </button>
@@ -262,24 +278,37 @@ export default function BlueprintPage() {
               </div>
               
               {/* Info section */}
-              <div className="px-6 pb-6 flex-1 flex flex-col">
+              <div className="px-6 pb-6 flex-1 flex flex-col relative">
                 <h3 className="text-[18px] font-bold text-on-surface leading-tight">{crew.name}</h3>
                 <p className="text-[13px] font-semibold tracking-wide text-primary mb-3 uppercase">{crew.role}</p>
                 
-                <div className="space-y-2 mt-auto pt-4 border-t border-outline-variant/20">
+                <div className="space-y-2 mt-auto pt-4 border-t border-outline-variant/20 pr-12">
                   <div className="flex items-start gap-2 text-on-surface-variant text-[13px]">
                     <MapPin className="w-4 h-4 shrink-0 text-primary/70" />
                     <span className="truncate">{crew.location}</span>
                   </div>
-                  <div className="flex items-start gap-2 text-on-surface-variant text-[13px]">
-                    <Phone className="w-4 h-4 shrink-0 text-primary/70" />
-                    <span>{crew.phone}</span>
-                  </div>
+                  <a 
+                    href={`tel:${crew.phone}`} 
+                    className="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors text-[13px] group/phone py-0.5"
+                    title={`Call ${crew.name}`}
+                  >
+                    <Phone className="w-4 h-4 shrink-0 text-primary/70 group-hover/phone:scale-110 transition-transform" />
+                    <span className="font-medium">{crew.phone}</span>
+                  </a>
                   <div className="flex items-start gap-2 text-on-surface-variant text-[13px]">
                     <CreditCard className="w-4 h-4 shrink-0 text-primary/70" />
                     <span className="font-semibold text-primary">₹{crew.charges.toLocaleString()} / day</span>
                   </div>
                 </div>
+
+                {/* Call Button at the bottom-right */}
+                <a 
+                  href={`tel:${crew.phone}`}
+                  className="absolute bottom-6 right-6 bg-green-600 hover:bg-green-700 text-white p-2.5 rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 z-10 flex items-center justify-center"
+                  title={`Call ${crew.name}`}
+                >
+                  <Phone className="w-4 h-4" />
+                </a>
               </div>
             </div>
           ))}
