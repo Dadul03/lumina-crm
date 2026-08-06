@@ -221,28 +221,20 @@ export default function BlueprintPage() {
                   <td className="px-6 py-4 text-on-surface-variant text-[14px]">{crew.location}</td>
                   <td className="px-6 py-4 text-on-surface-variant text-[14px]">
                     <a 
-                      href={`tel:${crew.phone}`} 
-                      className="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors group/phone font-medium"
-                      title={`Call ${crew.name}`}
+                      href={`tel:${crew.phone}`}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 rounded-full transition-colors font-medium text-[13px]"
                     >
-                      <Phone className="w-3.5 h-3.5 text-primary/70 group-hover/phone:scale-110 transition-transform" />
-                      <span>{crew.phone}</span>
+                      <Phone className="w-3.5 h-3.5" />
+                      {crew.phone}
                     </a>
                   </td>
                   <td className="px-6 py-4 text-primary font-semibold text-[14px]">₹{crew.charges.toLocaleString()} / day</td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex justify-end gap-2 md:opacity-0 md:group-hover:opacity-100 opacity-100 transition-opacity">
-                      <a 
-                        href={`tel:${crew.phone}`} 
-                        className="p-1.5 text-green-600 hover:bg-green-50 dark:hover:bg-green-950/30 rounded-full transition-colors inline-flex items-center justify-center"
-                        title={`Call ${crew.name}`}
-                      >
-                        <Phone className="w-4 h-4" />
-                      </a>
-                      <button onClick={() => openEditModal(crew)} className="p-1.5 text-primary hover:bg-primary/10 rounded-full transition-colors">
+                      <button onClick={() => openEditModal(crew)} className="p-1.5 text-primary hover:bg-primary/10 rounded-full transition-colors" title="Edit">
                         <Edit className="w-4 h-4" />
                       </button>
-                      <button onClick={() => handleDelete(crew._id)} className="p-1.5 text-error hover:bg-error/10 rounded-full transition-colors">
+                      <button onClick={() => handleDelete(crew._id)} className="p-1.5 text-error hover:bg-error/10 rounded-full transition-colors" title="Delete">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
